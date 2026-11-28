@@ -36,6 +36,7 @@ export JUPYTER_CONFIG_DIR="$XDG_CONFIG_HOME"/jupyter
 export KERAS_HOME="$XDG_CACHE_HOME"/keras
 export EASYOCR_MODULE_PATH="$XDG_DATA_HOME"/easyocr
 export PERF_BUILDID_DIR="$XDG_CACHE_HOME"/perf-debug
+export WGETRC="$XDG_CONFIG_HOME"/wget/wgetrc
 export SCREENRC="$XDG_CONFIG_HOME"/screen/screenrc
 export SCREENDIR="$XDG_RUNTIME_DIR"/screen
 export TEXMFHOME="$XDG_DATA_HOME"/texmf

@@ -26,5 +26,6 @@ alias cpc="xclip -selection clipboard"
 alias ls="ls --color=auto --group-directories-first"
 alias l="ls -N"
 alias ll="ls -lahN"
+alias adb='HOME="$XDG_DATA_HOME"/android adb'
 
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
