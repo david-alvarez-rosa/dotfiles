@@ -62,6 +62,11 @@ Nextcloud waits for KeePassXC to unlock (SSH key loaded).
   exec --no-startup-id sh -c 'until ssh-add -l >/dev/null 2>&1; do sleep 0.5; done; nextcloud --background'
 #+end_src
 
+Touchpad gestures.
+#+begin_src conf
+  exec --no-startup-id touchegg
+#+end_src
+
 Lock before suspend.
 #+begin_src conf
   exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock -i ~/media/wallpaper.png -u

@@ -49,6 +49,7 @@ export EDITOR="nvim"
 export VISUAL="emacsclient"
 export TERMINAL="alacritty"
 export BROWSER="firefox"
+export MOZ_USE_XINPUT2=1
 
 # Path
 export PATH="$PATH:$HOME/.local/bin"
