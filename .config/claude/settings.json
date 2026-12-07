@@ -7,10 +7,10 @@
     "pr": "",
     "sessionUrl": false
   },
-  "model": "fable",
   "permissions": {
     "defaultMode": "bypassPermissions"
   },
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
