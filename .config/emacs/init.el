@@ -666,7 +666,7 @@ With prefix arg NEW, start an additional session instead."
 
 (setq org-capture-templates
       '(("t" "Task" entry
-         (file+olp "~/docs/Agenda.org" "Standalone")
+         (file+olp "~/docs/Agenda.org" "Tasks")
          "* TODO [#B] %?\n%a\n%i" :empty-lines 1)
         ("n" "Text Note" entry
          (file+olp "~/docs/Notes.org" "Notes")
@@ -710,6 +710,8 @@ With prefix arg NEW, start an additional session instead."
 (setq org-agenda-skip-deadline-if-done t)
 (setq org-agenda-skip-scheduled-if-done t)
 
+(defvar dalvrosa/agenda-areas '("wolves" "unwall" "relevo" "blog"))
+
 (defun dalvrosa/agenda-blocks (skip-scheduled)
   (let ((opts (when skip-scheduled
                 '((org-agenda-skip-function '(org-agenda-skip-entry-if 'scheduled))))))
@@ -717,11 +719,13 @@ With prefix arg NEW, start an additional session instead."
       ,@(mapcar (lambda (block)
                   `(,(nth 0 block) ,(nth 1 block)
                     ((org-agenda-overriding-header ,(nth 2 block)) ,@opts)))
-                '((todo "NEXT" "Next Actions")
-                  (tags-todo "TODO=\"TODO\"-work-blog-unwall-backlog" "Standalone")
-                  (tags-todo "TODO=\"TODO\"+unwall-backlog" "Unwall")
-                  (tags-todo "TODO=\"TODO\"+blog-backlog" "Blog")
-                  (tags-todo "TODO=\"TODO\"+work-backlog" "Work")
+                `((todo "NEXT" "Next Actions")
+                  (tags-todo ,(concat "TODO=\"TODO\"-backlog"
+                                      (mapconcat (lambda (tag) (concat "-" tag)) dalvrosa/agenda-areas))
+                             "Standalone")
+                  ,@(mapcar (lambda (tag)
+                              `(tags-todo ,(format "TODO=\"TODO\"+%s-backlog" tag) ,(capitalize tag)))
+                            dalvrosa/agenda-areas)
                   (tags-todo "TODO=\"WAIT\"-backlog" "Waiting"))))))
 
 (setq org-agenda-custom-commands
